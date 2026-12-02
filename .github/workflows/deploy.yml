@@ -5,6 +5,11 @@ on:
     branches: [main]
   schedule:
     - cron: '5 22 * * *' # hver kveld: legger ut morgendagens bilder og gårsdagens bildesider
+    # GitHub starter planlagte bygg mange timer for sent. Flere tidspunkt gir morgendagens spill i god tid.
+    - cron: '17 3 * * *'
+    - cron: '37 8 * * *'
+    - cron: '47 13 * * *'
+    - cron: '27 18 * * *'
   workflow_dispatch:
 
 permissions:
@@ -47,7 +52,7 @@ jobs:
 
   indexnow:
     needs: deploy
-    if: ${{ vars.NOINDEX != '1' }}
+    if: ${{ (github.event_name != 'schedule' || github.event.schedule == '5 22 * * *') && vars.NOINDEX != '1' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
